@@ -124,7 +124,7 @@ enabled = true
 [theme]
 builtin = "Noctalia"
 community_palette = "Oxocarbon"
-mode = "light"
+mode = "auto"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
