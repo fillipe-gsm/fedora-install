@@ -104,6 +104,17 @@ enabled = false
 
 [status_hooks]
 enabled = true
+on_idle = "notify-send -a aoe 'AoE: done' \"$AOE_SESSION_TITLE finished\""
+# optional:
+# on_waiting = "notify-send -a aoe 'AoE: waiting' \"$AOE_SESSION_TITLE needs input\""
+# on_error   = "notify-send -u critical -a aoe 'AoE: error' \"$AOE_SESSION_TITLE errored\""
+# on_change  = "…"   # every transition, after the specific one
+
+[systemd]
+enabled = true
+slice = "background-aoe-{profile}.slice"
+survive_daemon_restart = true
+tasks_max = 0
 
 [telemetry]
 enabled = true
