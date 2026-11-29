@@ -246,9 +246,12 @@ gaps outer 5
 # (symlink/copy to ~/.config/sway/config.d/90-swayidle.conf).
 
 # Autostart applications
-## Day/night gamma adjustments - keep alongside Noctalia's nightLight if needed
-# exec gammastep -l -19.85944:-43.94346  # may not work for some drivers
-exec wlsunset -l -19.85944:-43.94346
+## Night light / day-night gamma is handled by Noctalia itself
+## (nightlight.* in config/noctalia/settings.toml; sway supports gamma control).
+## Do NOT also start wlsunset or gammastep here: two gamma controllers fight
+## over wlr-gamma-control and Noctalia's nightlight toggle has no visible effect.
+## If you disable Noctalia's nightlight, re-add ONE standalone tool, e.g.:
+# exec wlsunset -l -19.85944:-43.94346
 
 ## Noctalia shell - replaces waybar, rofi, swaync/dunst, etc.
 exec noctalia
