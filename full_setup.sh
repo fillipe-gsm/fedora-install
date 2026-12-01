@@ -178,6 +178,15 @@ for f in config.fish fish_plugins fish_variables conf.d; do
   sudo -H -u "$REAL_USER" ln -sfn "$PWD/config/fish/$f" "$fish_dest/$f"
 done
 
+# Systemd user units (kitty theme switching, etc.)
+sudo -H -u "$REAL_USER" mkdir -p "/home/$REAL_USER/.config/systemd/user"
+for f in "$PWD"/config/systemd/user/*; do
+  sudo -H -u "$REAL_USER" ln -sfn "$f" "/home/$REAL_USER/.config/systemd/user/$(basename "$f")"
+done
+REAL_UID="$(id -u "$REAL_USER")"
+sudo -H -u "$REAL_USER" env XDG_RUNTIME_DIR="/run/user/${REAL_UID}" systemctl --user daemon-reload || true
+sudo -H -u "$REAL_USER" env XDG_RUNTIME_DIR="/run/user/${REAL_UID}" systemctl --user enable kitty-theme-switch.timer || true
+
 # Fish shell extras (must run inside fish, not bash)
 sudo -H -u "$REAL_USER" fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'
 sudo -H -u "$REAL_USER" fish -c 'fisher install Asim-Tahir/opencode.fish'

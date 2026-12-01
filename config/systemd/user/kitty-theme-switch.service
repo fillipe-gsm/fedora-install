@@ -1,0 +1,6 @@
+[Unit]
+Description=Switch kitty terminal theme based on time of day
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/kitty/switch-theme.sh

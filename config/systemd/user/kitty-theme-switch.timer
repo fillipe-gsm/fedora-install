@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically switch kitty terminal theme based on time of day
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
