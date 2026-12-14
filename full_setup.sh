@@ -178,6 +178,10 @@ for f in config.fish fish_plugins fish_variables conf.d; do
   sudo -H -u "$REAL_USER" ln -sfn "$PWD/config/fish/$f" "$fish_dest/$f"
 done
 
+# Pi coding agent settings (auth.json and sessions stay untracked)
+sudo -H -u "$REAL_USER" mkdir -p "/home/$REAL_USER/.pi/agent"
+sudo -H -u "$REAL_USER" ln -sfn "$PWD/config/pi/settings.json" "/home/$REAL_USER/.pi/agent/settings.json"
+
 # Systemd user units (kitty theme switching, etc.)
 sudo -H -u "$REAL_USER" mkdir -p "/home/$REAL_USER/.config/systemd/user"
 for f in "$PWD"/config/systemd/user/*; do
