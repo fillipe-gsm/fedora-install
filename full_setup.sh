@@ -71,7 +71,7 @@ if [ -d "$nvim_path" ]; then
     echo "...neovim config already exists. Skipping."
 else
     # Make sure to have SSH keys set up for git access
-    sudo -H -u "$REAL_USER" git clone "git@github.com:fillipe-gsm/fedora-install.git" "$nvim_path"
+    sudo -H -u "$REAL_USER" git clone "git@github.com:fillipe-gsm/kickstart.nvim.git" "$nvim_path"
     echo "...open neovim and see everything being installed."
 fi
 
