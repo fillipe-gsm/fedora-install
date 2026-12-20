@@ -164,6 +164,9 @@ sudo -H -u "$REAL_USER" ln -sf "$PWD/config/agent-of-empires/config.toml" "/home
 # Git (identity, delta pager, merge conflict style)
 sudo -H -u "$REAL_USER" ln -sf "$PWD/config/git/.gitconfig" "/home/$REAL_USER/.gitconfig"
 
+# tmux (copy-mode scrolling keys)
+sudo -H -u "$REAL_USER" ln -sfn "$PWD/config/tmux/.tmux.conf" "/home/$REAL_USER/.tmux.conf"
+
 # Lazygit
 sudo -H -u "$REAL_USER" mkdir -p "/home/$REAL_USER/.config/lazygit"
 sudo -H -u "$REAL_USER" ln -sf "$PWD/config/lazygit/config.yml" "/home/$REAL_USER/.config/lazygit/config.yml"
